@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pradeep Kushwaha Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: black;
+    color: white;
+    overflow-x: hidden;
+}
+
+#bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* NAV */
+nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.05);
+    z-index: 10;
+}
+
+nav a {
+    margin: 0 15px;
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(6px);
+    background: rgba(0,0,0,0.5);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    background: linear-gradient(to right, #38bdf8, #0ea5e9);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.typing {
+    margin-top: 10px;
+    font-size: 1.4rem;
+    color: #38bdf8;
+}
+
+/* SECTION */
+section {
+    padding: 80px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+h2 {
+    color: #38bdf8;
+    margin-bottom: 25px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    gap: 20px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(12px);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 25px #38bdf8;
+}
+
+/* BUTTON */
+.btn {
+    padding: 10px 20px;
+    background: linear-gradient(to right, #38bdf8, #0ea5e9);
+    color: black;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#internship">Internship</a>
+    <a href="#certifications">Certificates</a>
+    <a href="#workshop">Workshop</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Pradeep Kushwaha</h1>
+    <div id="typing" class="typing"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>Career Objective</h2>
+<div class="card">
+    Motivated BCA student with knowledge of Python, MongoDB, and Web Development,
+    seeking an entry-level opportunity to apply programming skills and gain practical
+    experience in software development.
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+<h2>Education</h2>
+<div class="grid">
+<div class="card">BCA(2023–2026) - Axis Institute of Higher Education kanpur | CGPA: 7.0</div>
+<div class="card">12th(2023) - Hindu Inter College Atarra Banda | (59.2%)</div>
+<div class="card">10th(2021) - S.S.R.S.B.Inter College Chheolaha Fatehpur | (85.1%)</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<h2>Skills</h2>
+<div class="grid">
+<div class="card">Programming Languages: C, C++, Java, Python</div>
+<div class="card">Web : HTML, CSS, JavaScript</div>
+<div class="card">Databases: MongoDB, MySQL</div>
+<div class="card">Concepts: DSA, OOP, Cloud Basics</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h2>Projects</h2>
+<div class="grid">
+<div class="card">
+<h3>Food Delivery Web App</h3>
+Developed a food ordering website where users can browse menus and
+place orders online.Designed responsive user interface using HTML and CSS.
+Implemented website functionality using JavaScript.
+Integrated MongoDB database to manage user and order information.
+<h4> Technologies : HTML, CSS, JavaScript, MongoDB </h4>
+</div>
+<div class="card">
+<h3>Portfolio Website</h3>
+Designed and developed a personal portfolio website to showcase projects,
+skills, and certifications.
+Built responsive pages including About, Projects, Skills, and Contact
+sections.
+Implemented clean UI design for better user experience.
+<h4> Technologies : HTML, CSS, JavaScript </h4>
+</div>
+</div>
+</section>
+
+<!-- INTERNSHIP -->
+<section id="internship">
+<h2>Internship</h2>
+<div class="card">
+Emerging Technologies Intern-Edunet Foundation(May–Aug 2024)<br>
+Gained practical experience working with IBM Cloud Platform.Learned basics of Artificial Intelligence and cloud services through IBM
+CERTIFICATIONS SkillsBuild.Developed understanding of cloud computing tools and deployment concepts.
+</div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+<h2>Certifications</h2>
+<div class="grid">
+<div class="card">Getting Started with Enterprise-grade AI IBM (2024)</div>
+<div class="card">MongoDB Certified: Introduction to MongoDB (2024)</div>
+<div class="card">Introduction to C++ Simplilearn SkillUp (2024)</div>
+<div class="card">Energy Literacy Training (2025)</div>
+</div>
+</section>
+
+<!-- WORKSHOP -->
+<section id="workshop">
+    <h2>Workshop</h2>
+    
+    <div class="card">
+        <h3>Crack-ED Personality Development Program (2024)</h3>
+        <ul>
+            <li>Improved communication and interview skills</li>
+            <li>Developed confidence for workplace readiness</li>
+            <li>Learned professional behavior and personality growth</li>
+        </ul>
+    </div>
+    
+    </section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact</h2>
+<div class="card">
+Email: pradeep25122006@gmail.com<br>
+Phone: 7080707977<br><br>
+<a href="https://linkedin.com/in/pradeep-kushwaha1" class="btn">LinkedIn</a>
+</div>
+</section>
+
+<footer>
+© 2026 Pradeep Kushwaha
+</footer>
+
+<script>
+/* TYPING */
+const roles = ["Software Developer", "Full Stack Developer", "IoT Engineer"];
+let i = 0, j = 0, current = "", deleting = false;
+
+function type() {
+    current = roles[i];
+    if (!deleting) {
+        document.getElementById("typing").innerHTML = current.substring(0, j++);
+        if (j > current.length) {
+            deleting = true;
+            setTimeout(type, 1000);
+            return;
+        }
+    } else {
+        document.getElementById("typing").innerHTML = current.substring(0, j--);
+        if (j < 0) {
+            deleting = false;
+            i = (i + 1) % roles.length;
+        }
+    }
+    setTimeout(type, deleting ? 50 : 100);
+}
+type();
+
+/* THREE JS */
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('bg')});
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+const geometry = new THREE.BufferGeometry();
+const vertices = [];
+
+for (let i = 0; i < 3000; i++) {
+    vertices.push((Math.random() - 0.5) * 5);
+}
+
+geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+
+const material = new THREE.PointsMaterial({ size: 0.02 });
+const points = new THREE.Points(geometry, material);
+
+scene.add(points);
+camera.position.z = 2;
+
+function animate() {
+    requestAnimationFrame(animate);
+    points.rotation.y += 0.001;
+    points.rotation.x += 0.001;
+    renderer.render(scene, camera);
+}
+animate();
+</script>
+
+</body>
+</html>
