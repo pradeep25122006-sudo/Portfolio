@@ -91,6 +91,7 @@ h2 {
 /* GRID */
 .grid {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 20px;
 }
 
@@ -104,8 +105,9 @@ h2 {
 }
 
 .card:hover {
-    transform: translateY(-10px) scale(1.03);
-    box-shadow: 0 0 25px #38bdf8;
+    transform: translateY(-12px) scale(1.05);
+    box-shadow: 0 0 35px rgba(56,189,248,0.8),
+                0 0 60px rgba(14,165,233,0.5);
 }
 
 /* BUTTON */
@@ -121,6 +123,141 @@ footer {
     text-align: center;
     padding: 20px;
 }
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+/* Tablets */
+@media (max-width: 1024px) {
+
+.hero h1 {
+    font-size: 2.5rem;
+}
+
+section {
+    padding: 60px 20px;
+}
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+/* HERO */
+.hero {
+    padding: 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2rem;
+}
+
+.typing {
+    font-size: 1rem;
+}
+
+/* NAVBAR */
+nav {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+}
+
+nav a {
+    font-size: 0.85rem;
+    margin: 5px;
+}
+
+/* SECTION */
+section {
+    padding: 50px 15px;
+}
+
+/* TEXT */
+h2 {
+    font-size: 1.4rem;
+}
+
+p, li {
+    font-size: 0.9rem;
+}
+
+/* CARD */
+.card {
+    padding: 15px;
+}
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+.hero h1 {
+    font-size: 1.6rem;
+}
+.typing {
+    font-size: 0.9rem;
+}
+nav a {
+    font-size: 0.75rem;
+}
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+
+    nav {
+        justify-content: space-between;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 60px;
+        right: 10px;
+        flex-direction: column;
+        background: rgba(0,0,0,0.95);
+        padding: 20px;
+        border-radius: 10px;
+        display: none;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+}
+
+.card h3 {
+    color: #38bdf8;
+}
+
+.card h4 {
+    margin-top: 10px;
+    color: #0ea5e9;
+    font-size: 0.9rem;
+}
+
 </style>
 </head>
 
@@ -129,14 +266,19 @@ footer {
 <canvas id="bg"></canvas>
 
 <nav>
-    <a href="#about">About</a>
-    <a href="#education">Education</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#internship">Internship</a>
-    <a href="#certifications">Certificates</a>
-    <a href="#workshop">Workshop</a>
-    <a href="#contact">Contact</a>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+
+    <div class="nav-links" id="nav-links">
+        <!-- SAME LINKS (unchanged) -->
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#internship">Internship</a>
+        <a href="#certifications">Certificates</a>
+        <a href="#workshop">Workshop</a>
+        <a href="#contact">Contact</a>
+    </div>
 </nav>
 
 <!-- HERO -->
@@ -146,7 +288,7 @@ footer {
 </div>
 
 <!-- ABOUT -->
-<section id="about">
+<section id="about" class="fade">
 <h2>Career Objective</h2>
 <div class="card">
     Motivated BCA student with knowledge of Python, MongoDB, and Web Development,
@@ -156,7 +298,7 @@ footer {
 </section>
 
 <!-- EDUCATION -->
-<section id="education">
+<section id="education" class="fade">
 <h2>Education</h2>
 <div class="grid">
 <div class="card">BCA(2023–2026) - Axis Institute of Higher Education kanpur | CGPA: 7.0</div>
@@ -166,7 +308,7 @@ footer {
 </section>
 
 <!-- SKILLS -->
-<section id="skills">
+<section id="skills" class="fade">
 <h2>Skills</h2>
 <div class="grid">
 <div class="card">Programming Languages: C, C++, Java, Python</div>
@@ -177,7 +319,7 @@ footer {
 </section>
 
 <!-- PROJECTS -->
-<section id="projects">
+<section id="projects"  class="fade">
 <h2>Projects</h2>
 <div class="grid">
 <div class="card">
@@ -201,7 +343,7 @@ Implemented clean UI design for better user experience.
 </section>
 
 <!-- INTERNSHIP -->
-<section id="internship">
+<section id="internship" class="fade">
 <h2>Internship</h2>
 <div class="card">
 Emerging Technologies Intern-Edunet Foundation(May–Aug 2024)<br>
@@ -211,7 +353,7 @@ CERTIFICATIONS SkillsBuild.Developed understanding of cloud computing tools and 
 </section>
 
 <!-- CERTIFICATIONS -->
-<section id="certifications">
+<section id="certifications" class="fade">
 <h2>Certifications</h2>
 <div class="grid">
 <div class="card">Getting Started with Enterprise-grade AI IBM (2024)</div>
@@ -222,7 +364,7 @@ CERTIFICATIONS SkillsBuild.Developed understanding of cloud computing tools and 
 </section>
 
 <!-- WORKSHOP -->
-<section id="workshop">
+<section id="workshop" class="fade">
     <h2>Workshop</h2>
     
     <div class="card">
@@ -237,7 +379,7 @@ CERTIFICATIONS SkillsBuild.Developed understanding of cloud computing tools and 
     </section>
 
 <!-- CONTACT -->
-<section id="contact">
+<section id="contact" class="fade">
 <h2>Contact</h2>
 <div class="card">
 Email: pradeep25122006@gmail.com<br>
@@ -249,6 +391,8 @@ Phone: 7080707977<br><br>
 <footer>
 © 2026 Pradeep Kushwaha
 </footer>
+
+
 
 <script>
 /* TYPING */
@@ -275,11 +419,30 @@ function type() {
 }
 type();
 
+const fades = document.querySelectorAll('.fade');
+
+window.addEventListener('scroll', () => {
+    fades.forEach(el => {
+        const top = window.scrollY;
+        const offset = el.offsetTop - 400;
+
+        if (top > offset) {
+            el.classList.add('show');
+        }
+    });
+});
+
+document.getElementById("menu-toggle").onclick = function () {
+    document.getElementById("nav-links").classList.toggle("show");
+};
+
+
 /* THREE JS */
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
 const renderer = new THREE.WebGLRenderer({canvas: document.getElementById('bg')});
 renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(window.devicePixelRatio);
 
 const geometry = new THREE.BufferGeometry();
 const vertices = [];
@@ -303,6 +466,15 @@ function animate() {
     renderer.render(scene, camera);
 }
 animate();
+
+document.querySelectorAll('a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
 </script>
 
 </body>
